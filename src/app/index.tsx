@@ -1,98 +1,102 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from "expo-image";
+import { StyleSheet, Text, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { router } from "expo-router";
+import AuthButton from "../../components/AuthButton";
+import AuthDescription from "../../components/AuthDescription";
+import PaginationIndicator from "../../components/PaginationIndicator";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Index() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <View style={styles.logoContainer}>
+        <Image
+          source="http://192.168.20.132:8081/icon.png"
+          style={styles.mealLogo}
+          contentFit="contain"
+        />
+        <Text style={styles.title}>mealOS</Text>
+      </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.heroContainer}>
+        <Image
+          source="https://t3.ftcdn.net/jpg/07/15/05/94/360_F_715059413_Z7v5jjypeRUbGBhyy4rksxvXArynoM6P.jpg"
+          style={styles.heroImage}
+          contentFit="cover"
+        />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <AuthDescription
+          authTitle="Hassle-free breakfasts"
+          authDescription="Pin your family's usuals and school mornings sort themselves. Nobody scrambles."
+        />
+      </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <PaginationIndicator total={3} activeIndex={2} />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <AuthButton
+        buttonText="Sign Up"
+        onPress={() => router.push("/(auth)/SignUp")}
+        loading={false}
+        type="signup"
+      />
+
+      <AuthButton
+        onPress={() => router.push("/(auth)/Login")}
+        buttonText="Log in"
+        loading={false}
+        type="login"
+      />
+
+      <AuthButton
+        buttonText="Just look around"
+        onPress={() => console.log("Guest button pressed")}
+        loading={false}
+        type="guest"
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    paddingBottom: 24,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  logoContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "flex-start",
+    gap: 10,
+    margin: 4,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  mealLogo: {
+    width: 50,
+    height: 50,
   },
+
   title: {
-    textAlign: 'center',
+    fontWeight: "700",
+    fontSize: 20,
+    color: "#222222",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  heroContainer: {
+    // width: "100%",
+    // flex: 1,
+    // justifyContent: "center",
+    marginTop: 12,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  heroImage: {
+    width: "100%",
+    height: 350,
+    borderRadius: 18,
+    marginBottom: 24,
   },
 });
