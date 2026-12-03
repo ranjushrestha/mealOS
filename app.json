@@ -8,7 +8,8 @@
     "scheme": "loginscreen",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.ranju.myapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -17,13 +18,21 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ranju.myapp"
     },
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
+
     "plugins": [
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.882868010944-pj3s2q20vi2hdb1f55795ce2jf32anbg"
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
@@ -33,7 +42,8 @@
           "imageWidth": 76
         }
       ],
-      "expo-image"
+      "expo-image",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

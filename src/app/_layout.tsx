@@ -1,7 +1,9 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { configureGoogleSignIn } from "../../lib/signInWithGoogle";
 
+configureGoogleSignIn();
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
