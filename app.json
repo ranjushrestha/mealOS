@@ -25,7 +25,6 @@
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
-
     "plugins": [
       [
         "@react-native-google-signin/google-signin",
@@ -43,7 +42,8 @@
         }
       ],
       "expo-image",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,
